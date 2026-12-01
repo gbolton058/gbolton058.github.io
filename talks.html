@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talks · Gary E. Bolton</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Gary E. Bolton, O. P. Jindal Chair Professor of Management Economics, University of Texas at Dallas. Research in behavioral economics, market design and negotiation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: a narrow name-and-nav column beside one reading column, like the CV's margin dates. Stacks on phones. */
+:root{
+  --paper:#fbfbf8; --ink:#1c2128; --muted:#5d6670; --rule:#dfe2e0; --accent:#1f5a73; --accent-soft:#e7eff2;
+  --serif:"EB Garamond", Garamond, "Times New Roman", serif;
+  --sc:"Cormorant SC", "EB Garamond", Garamond, serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14181c; --ink:#e6e4de; --muted:#9aa3ab; --rule:#2c3339; --accent:#8cc3d8; --accent-soft:#1d2a31; color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#14181c; --ink:#e6e4de; --muted:#9aa3ab; --rule:#2c3339; --accent:#8cc3d8; --accent-soft:#1d2a31; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:68rem;margin:0 auto;display:grid;grid-template-columns:15rem minmax(0,1fr);gap:4rem;padding-block:3.5rem 4rem}
+.side{position:sticky;top:2.5rem;align-self:start}
+.name{font-family:var(--sc);font-weight:600;font-size:1.9rem;line-height:1.1;letter-spacing:.02em;margin:0 0 .35rem;color:var(--accent)}
+.name a{color:inherit;text-decoration:none}
+.role{color:var(--muted);font-size:.95rem;line-height:1.35;margin:0 0 1.75rem}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.35rem}
+nav a{font-family:var(--sc);font-size:1.15rem;letter-spacing:.06em;text-decoration:none;color:var(--ink)}
+nav a:hover{color:var(--accent)}
+nav a[aria-current="page"]{color:var(--accent);border-bottom:1px solid var(--accent)}
+main{min-width:0;max-width:42rem}
+h1{font-family:var(--sc);font-weight:600;font-size:2.3rem;letter-spacing:.03em;line-height:1.15;margin:0 0 1.25rem;color:var(--accent);text-wrap:balance}
+h2{font-family:var(--sc);font-weight:600;font-size:1.45rem;letter-spacing:.05em;color:var(--accent);margin:2.75rem 0 .9rem;
+  padding-bottom:.25rem;border-bottom:1px solid var(--rule);text-wrap:balance}
+h2 .count{font-family:var(--serif);font-size:1rem;color:var(--muted);letter-spacing:0;font-weight:400;margin-left:.4rem}
+p{margin:0 0 1rem}
+.lede{font-size:1.2rem;line-height:1.5}
+.entries{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.7rem}
+.entry{display:grid;grid-template-columns:4.25rem minmax(0,1fr);gap:1rem}
+.yr{color:var(--muted);font-variant-numeric:tabular-nums oldstyle-nums;font-size:.95rem;padding-top:.12rem}
+.entries.flat .entry{grid-template-columns:minmax(0,1fr)}
+.txt{min-width:0;overflow-wrap:anywhere}
+.txt strong{font-weight:600}
+.hero{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:2rem;align-items:start;margin-bottom:1rem}
+.portrait{height:auto;object-fit:cover;width:9rem;aspect-ratio:258/306;max-width:100%;border-radius:2px;background:var(--accent-soft);display:grid;place-items:center;
+  font-family:var(--sc);font-size:2.6rem;color:var(--accent);letter-spacing:.06em;border:1px solid var(--rule)}
+.contact{display:flex;flex-direction:column;gap:.15rem;font-size:1rem;color:var(--muted);margin-top:1.5rem}
+.contact b{font-weight:500;color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.25rem}
+.chip{font:inherit;font-size:.95rem;padding:.2rem .8rem;border:1px solid var(--rule);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.search{font:inherit;font-size:1rem;width:100%;padding:.45rem .7rem;border:1px solid var(--rule);border-radius:3px;background:transparent;color:var(--ink);margin-bottom:.75rem}
+.note{color:var(--muted);font-size:.95rem}
+.press{display:flex;flex-wrap:wrap;gap:.3rem .9rem;font-size:.95rem;margin:.25rem 0 0;padding:0;list-style:none}
+.cvbox{border:1px solid var(--rule);padding:1rem 1.25rem;margin:1.5rem 0;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:baseline}
+footer{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
+@media (max-width:820px){
+  body{font-size:18px}
+  .wrap{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-block:1.75rem 3rem}
+  .side{position:static;border-bottom:1px solid var(--rule);padding-bottom:1rem}
+  .role{margin-bottom:1rem}
+  nav ul{flex-direction:row;flex-wrap:wrap;gap:.3rem 1.1rem}
+  h1{font-size:1.9rem}
+  .entry{grid-template-columns:3.6rem minmax(0,1fr);gap:.7rem}
+  .hero{grid-template-columns:6.5rem minmax(0,1fr);gap:1.1rem}
+  .portrait{width:6.5rem;font-size:1.9rem}
+}
+@media (max-width:420px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){a,.chip{transition:color .15s,background-color .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside class="side">
+<p class="name"><a href="index.html">Gary E. Bolton</a></p>
+<p class="role">O. P. Jindal Chair Professor of Management Economics, University of Texas at Dallas</p>
+<nav aria-label="Site"><ul><li><a href="index.html">Home</a></li>
+<li><a href="research.html">Research</a></li>
+<li><a href="talks.html" aria-current="page">Talks</a></li>
+<li><a href="teaching.html">Teaching</a></li>
+<li><a href="service.html">Service</a></li>
+<li><a href="BoltonCV.pdf">CV (PDF)</a></li></ul></nav>
+</aside>
+<main>
+<h1>Talks</h1>
+<p>Invited seminars, keynotes and conference presentations, listed by venue and date.</p>
+<h2>Speaking engagements <span class="count">45</span></h2>
+<ol class="entries"><li class="entry"><span class="yr">2026</span><span class="txt">University of Cologne, Germany, Negotiation Strategy, October 2026.</span></li>
+<li class="entry"><span class="yr">2026</span><span class="txt">Economic Science Association European Meeting, Conference in Honor of Jordi Brandts, Barcelona, September 2026.</span></li>
+<li class="entry"><span class="yr">2026</span><span class="txt">Hanken School of Economics, Helsinki, Finland, &quot;Questioning the Claim: How Bargaining Protocols Create Credibility,&quot; June 2026.</span></li>
+<li class="entry"><span class="yr">2026</span><span class="txt">Hanken School of Economics, Helsinki, Finland, Negotiation Strategy, June 2026.</span></li>
+<li class="entry"><span class="yr">2025</span><span class="txt">Summer School Course on Negotiation and Auctions, University of Cologne, Germany, May 2025, online.</span></li>
+<li class="entry"><span class="yr">2023</span><span class="txt">Summer School Course on Negotiation and Auctions, University of Cologne, Germany, May 2023, online.</span></li>
+<li class="entry"><span class="yr">2022</span><span class="txt">Market Design Workshop, Paris, July 2022.</span></li>
+<li class="entry"><span class="yr">2022</span><span class="txt">Workshop on Bargaining, New York University Abu Dhabi, June 2022</span></li>
+<li class="entry"><span class="yr">2022</span><span class="txt">Summer School Course on Negotiation and Auctions, University of Cologne, Germany, June 2022, online.</span></li>
+<li class="entry"><span class="yr">2021</span><span class="txt">Market Design Workshop, December 2021, online.</span></li>
+<li class="entry"><span class="yr">2021</span><span class="txt">Southern University of Science and Technology, China, May 2021, online.</span></li>
+<li class="entry"><span class="yr">2020</span><span class="txt">Ohio State University Economics Dept. March 2020.</span></li>
+<li class="entry"><span class="yr">2019</span><span class="txt">University of Melbourne Economics Dept, November 2019.</span></li>
+<li class="entry"><span class="yr">2019</span><span class="txt">University of Adelaide Business School, November 2019.</span></li>
+<li class="entry"><span class="yr">2019</span><span class="txt">Max Planck Institute, Bonn, Germany, Experimental Economics Workshop, Keynote, May 2019.</span></li>
+<li class="entry"><span class="yr">2018</span><span class="txt">South China University of Technology, Guangzhou, December 2018.</span></li>
+<li class="entry"><span class="yr">2018</span><span class="txt">Eindhoven University, Netherlands, October 2018.</span></li>
+<li class="entry"><span class="yr">2017</span><span class="txt">Bargaining Theory and Experiments Workshop, Bilkent University, July 2017.</span></li>
+<li class="entry"><span class="yr">2017</span><span class="txt">University of Durham, England, May 2017.</span></li>
+<li class="entry"><span class="yr">2017</span><span class="txt">University of Maryland, May 2017.</span></li>
+<li class="entry"><span class="yr">2017</span><span class="txt">University of California at Riverside, April 2017.</span></li>
+<li class="entry"><span class="yr">2015</span><span class="txt">WISE conference keynote talk, UTD, December 2015.</span></li>
+<li class="entry"><span class="yr">2015</span><span class="txt">University of Pennsylvania, Interdisciplinary seminar, September 2015.</span></li>
+<li class="entry"><span class="yr">2015</span><span class="txt">Society of Economic Design Conference, Istanbul, July 2015.</span></li>
+<li class="entry"><span class="yr">2015</span><span class="txt">Society of Economic Design Conference, University of Goettingen, Germany, June 2015.</span></li>
+<li class="entry"><span class="yr">2014</span><span class="txt">Southern Economic Association Meeting, November 2014.</span></li>
+<li class="entry"><span class="yr">2014</span><span class="txt">Department of Economics, University of Tennessee, October 2014</span></li>
+<li class="entry"><span class="yr">2013</span><span class="txt">Summer School Course on Social Utility Theory, Max Planck, Jena Germany, July 2013</span></li>
+<li class="entry"><span class="yr">2010</span><span class="txt">ANZ Conference on Experimental Economics, Sydney, Plenary speaker, November 2010</span></li>
+<li class="entry"><span class="yr">2010</span><span class="txt">NBER Conference on Market Design, Cambridge, September 2010</span></li>
+<li class="entry"><span class="yr">2009</span><span class="txt">Conference on Internet Economics, Stanford University, September 2009.</span></li>
+<li class="entry"><span class="yr">2009</span><span class="txt">Department of Economics, Florida State University, September 2009.</span></li>
+<li class="entry"><span class="yr">2009</span><span class="txt">Department of Economics, University of Pittsburgh, March 2009</span></li>
+<li class="entry"><span class="yr">2008</span><span class="txt">Contextualizing Economic Behavior Conference, New York, August 2008.</span></li>
+<li class="entry"><span class="yr">2008</span><span class="txt">Behavioral Operations Conference, Edmonton, July 2008.</span></li>
+<li class="entry"><span class="yr">2008</span><span class="txt">Procedural Fairness Conference, Max Planck, Jena Germany, April 2008.</span></li>
+<li class="entry"><span class="yr">2008</span><span class="txt">Kelley School, University of Indiana, March 2008.</span></li>
+<li class="entry"><span class="yr">2008</span><span class="txt">School of Information, University of Michigan, February 2008.</span></li>
+<li class="entry"><span class="yr">2007</span><span class="txt">Bonn Workshop on Experimental Economics, February 2007.</span></li>
+<li class="entry"><span class="yr">2007</span><span class="txt">Department of Economics, University of Cologne, February 2007.</span></li>
+<li class="entry"><span class="yr">2006</span><span class="txt">INFORMS, November 2006.</span></li>
+<li class="entry"><span class="yr">2006</span><span class="txt">Behavioral Operations Conference, Harvard Business School, April 2006.</span></li>
+<li class="entry"><span class="yr">2005</span><span class="txt">Conference on Social Networks and the Internet, Amsterdam, June 2005.</span></li>
+<li class="entry"><span class="yr">2005</span><span class="txt">Harvard Behavioral Economics seminar, February 2005</span></li>
+<li class="entry"><span class="yr">2005</span><span class="txt">American Economic Association, January 2005</span></li></ol>
+<h2>Public outreach</h2>
+<ol class="entries"><li class="entry"><span class="yr">2026</span><span class="txt">&quot;Behavioral Market Design,&quot; First Tuesday Lecture Series, Highland Springs Senior Living, March 2026.</span></li>
+<li class="entry"><span class="yr">2025</span><span class="txt">Behavioral economics presentation to visiting high school students from Westlake Academy, UT Dallas, October 2025.</span></li></ol>
+<footer>Gary E. Bolton · Updated November 2026</footer>
+</main>
+</div>
+</body>
+</html>
