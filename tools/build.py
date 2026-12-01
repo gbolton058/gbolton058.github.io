@@ -53,7 +53,7 @@ def entries(items, show_year=True, topics=False, dois=False):
         y = year_of(s) if show_year else ''
         attr = f' data-topics="{topics_of(s)}"' if topics else ''
         yr = f'<span class="yr">{y}</span>' if show_year else ''
-        rows.append(f'<li class="entry"{attr}>{yr}<span class="txt">{bold_me(s)}{doi_link(s) if dois else ''}</span></li>')
+        rows.append(f'<li class="entry"{attr}>{yr}<span class="txt">{E(s)}{doi_link(s) if dois else ''}</span></li>')
     return '<ol class="entries' + ('' if show_year else ' flat') + '">' + '\n'.join(rows) + '</ol>'
 
 def dated(items):
