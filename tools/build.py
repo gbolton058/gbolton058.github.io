@@ -45,7 +45,10 @@ import json as _json
 DOIS = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dois.json'), encoding='utf-8'))
 def doi_link(s):
     d = DOIS.get(s[:70])
-    return f' <a class="doi" href="https://doi.org/{E(d)}">doi:{E(d)}</a>' if d else ''
+    if not d: return ''
+    if d.startswith('https://www.jstor.org/'):
+        return f' <a class="doi" href="{E(d)}">JSTOR</a>'
+    return f' <a class="doi" href="https://doi.org/{E(d)}">doi:{E(d)}</a>'
 
 def entries(items, show_year=True, topics=False, dois=False):
     rows = []
