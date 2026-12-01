@@ -252,9 +252,9 @@ talks_html = f"""<h1>Talks</h1>
 teach = S['Teaching Expertise']
 teaching = f"""<h1>Teaching</h1>
 <p>{E(teach[0])}</p>
-<p>{E(teach[1])}</p>
+<p>{E(next(t for t in teach if t.startswith('I do negotiation seminars')))}</p>
 <h2>Awards</h2>
-<p>{E(teach[2])}</p>
+<p>{E(next(t for t in teach if 'Award' in t))}</p>
 <h2>Negotiation courses and seminars</h2>
 <p>I currently teach negotiation strategy classes to University of Texas at Dallas MBA and Executive MBA students. Recent short courses on negotiation strategy include the University of Cologne (October 2026) and the Hanken School of Economics, Helsinki (June 2026), along with the Cologne summer school course on Negotiation and Auctions. Full listings are on the <a href="talks.html">Talks</a> page.</p>
 <h2>Work with Ph.D. students and Post Docs</h2>
