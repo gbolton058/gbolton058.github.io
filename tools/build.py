@@ -41,13 +41,19 @@ def topics_of(s):
     t = [k for k, _, rx in TOPICS if re.search(rx, s, re.I)]
     return ' '.join(t)
 
-def entries(items, show_year=True, topics=False):
+import json as _json
+DOIS = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dois.json'), encoding='utf-8'))
+def doi_link(s):
+    d = DOIS.get(s[:70])
+    return f' <a class="doi" href="https://doi.org/{E(d)}">doi:{E(d)}</a>' if d else ''
+
+def entries(items, show_year=True, topics=False, dois=False):
     rows = []
     for s in items:
         y = year_of(s) if show_year else ''
         attr = f' data-topics="{topics_of(s)}"' if topics else ''
         yr = f'<span class="yr">{y}</span>' if show_year else ''
-        rows.append(f'<li class="entry"{attr}>{yr}<span class="txt">{bold_me(s)}</span></li>')
+        rows.append(f'<li class="entry"{attr}>{yr}<span class="txt">{bold_me(s)}{doi_link(s) if dois else ''}</span></li>')
     return '<ol class="entries' + ('' if show_year else ' flat') + '">' + '\n'.join(rows) + '</ol>'
 
 def dated(items):
@@ -100,6 +106,8 @@ p{margin:0 0 1rem}
 .entries{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.7rem}
 .entry{display:grid;grid-template-columns:4.25rem minmax(0,1fr);gap:1rem}
 .yr{color:var(--muted);font-variant-numeric:tabular-nums oldstyle-nums;font-size:.95rem;padding-top:.12rem}
+.doi{font-size:.82em;color:var(--muted);text-decoration-color:var(--rule);white-space:nowrap}
+.doi:hover{color:var(--accent)}
 .entries.flat .entry{grid-template-columns:minmax(0,1fr)}
 .txt{min-width:0;overflow-wrap:anywhere}
 .txt strong{font-weight:600}
@@ -173,7 +181,7 @@ def find_pub(k):
     hits = [p for p in pubs if k in p]
     assert len(hits) == 1, (k, hits)
     return hits[0]
-recent = entries([find_pub(k) for k in SELECTED], topics=False)
+recent = entries([find_pub(k) for k in SELECTED], topics=False, dois=True)
 home = f"""<div class="hero">
 <img class="portrait" src="gary.png" width="258" height="306" alt="Gary E. Bolton">
 <div>{bio}
@@ -207,9 +215,9 @@ research = f"""<h1>Research</h1>
 <input id="q" class="search" type="search" placeholder="Title, journal, coauthor or year">
 <div class="filters" role="group" aria-label="Themes">{chips}</div>
 <p class="note" id="shown" aria-live="polite"></p>
-<div id="pubs">{entries(pubs, topics=True)}</div>
+<div id="pubs">{entries(pubs, topics=True, dois=True)}</div>
 <h2>Chapters in edited books</h2>
-{entries(S['Papers in Edited Books'])}
+{entries(S['Papers in Edited Books'], dois=True)}
 <h2>Refereed conference publications</h2>
 {entries(S['Refereed Conference Publications'])}
 <h2>Where the work is discussed</h2>
